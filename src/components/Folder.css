@@ -1,0 +1,159 @@
+:root {
+  --folder-color: #C4A45D;
+  --folder-back-color: #A38545;
+  --paper-1: #e6e6e6;
+  --paper-2: #f2f2f2;
+  --paper-3: #fcfcfc;
+  --paper-4: #ffffff;
+}
+
+.folder {
+  transition: all 0.2s ease-in;
+  cursor: pointer;
+}
+
+.folder:not(.folder--click):hover {
+  transform: translateY(-8px);
+}
+
+.folder:not(.folder--click):hover .paper {
+  transform: translate(-50%, 0%);
+}
+
+.folder:not(.folder--click):hover .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder:not(.folder--click):hover .right {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+.folder.open {
+  transform: translateY(-8px);
+}
+
+.folder.open .paper:nth-child(1) {
+  transform: translate(-200%, -85%) rotateZ(-15deg);
+  height: 92%;
+}
+
+.folder.open .paper:nth-child(1):hover {
+  transform: translate(calc(-200% + var(--magnet-x, 0px)), calc(-85% + var(--magnet-y, 0px))) rotateZ(-15deg) scale(1.1);
+  z-index: 10;
+}
+
+.folder.open .paper:nth-child(2) {
+  transform: translate(-90%, -100%) rotateZ(-5deg);
+  height: 94%;
+}
+
+.folder.open .paper:nth-child(2):hover {
+  transform: translate(calc(-90% + var(--magnet-x, 0px)), calc(-100% + var(--magnet-y, 0px))) rotateZ(-5deg) scale(1.1);
+  z-index: 10;
+}
+
+.folder.open .paper:nth-child(3) {
+  transform: translate(10%, -100%) rotateZ(5deg);
+  height: 94%;
+}
+
+.folder.open .paper:nth-child(3):hover {
+  transform: translate(calc(10% + var(--magnet-x, 0px)), calc(-100% + var(--magnet-y, 0px))) rotateZ(5deg) scale(1.1);
+  z-index: 10;
+}
+
+.folder.open .paper:nth-child(4) {
+  transform: translate(120%, -85%) rotateZ(15deg);
+  height: 92%;
+}
+
+.folder.open .paper:nth-child(4):hover {
+  transform: translate(calc(120% + var(--magnet-x, 0px)), calc(-85% + var(--magnet-y, 0px))) rotateZ(15deg) scale(1.1);
+  z-index: 10;
+}
+
+.folder.open .folder__front {
+  transform: skew(15deg) scaleY(0.5);
+}
+
+.folder.open .right {
+  transform: skew(-15deg) scaleY(0.5);
+}
+
+.folder__back {
+  position: relative;
+  width: 320px;
+  height: 280px;
+  background: var(--folder-back-color);
+  border-radius: 0px 12px 12px 12px;
+}
+
+.folder__back::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 98%;
+  left: 0;
+  content: '';
+  width: 100px;
+  height: 24px;
+  background: var(--folder-back-color);
+  border-radius: 8px 8px 0 0;
+}
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%, 10%);
+  width: 85%;
+  height: 92%;
+  background: var(--paper-1);
+  border-radius: 12px;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+.paper:nth-child(2) {
+  background: var(--paper-2);
+  width: 90%;
+  height: 94%;
+  z-index: 3;
+}
+
+.paper:nth-child(3) {
+  background: var(--paper-3);
+  width: 95%;
+  height: 95%;
+  z-index: 4;
+}
+
+.paper:nth-child(4) {
+  background: var(--paper-4);
+  width: 100%;
+  height: 96%;
+  z-index: 5;
+}
+
+.folder__front {
+  position: absolute;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  background: var(--folder-color);
+  border-radius: 6px 14px 14px 14px;
+  transform-origin: bottom;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08) inset;
+}
+
+.folder__front::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 50%);
+}

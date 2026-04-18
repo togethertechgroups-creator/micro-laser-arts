@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://microlaserart.in/sitemap.xml
