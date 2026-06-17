@@ -20,12 +20,12 @@
   @apply bg-[#111111];
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-[#C9A84C]/30 rounded-full hover:bg-[#C9A84C]/50 transition-colors;
+  @apply bg-[#FFA71A]/30 rounded-full hover:bg-[#F2C326]/50 transition-colors;
 }
 
 /* Custom Selection */
 ::selection {
-  @apply bg-[#C9A84C]/30 text-[#E8C97A];
+  @apply bg-[#FFA71A]/30 text-[#E8C97A];
 }
 
 /* Reduced Motion */
@@ -36,4 +36,13 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Hide scrollbar for stacked sections */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

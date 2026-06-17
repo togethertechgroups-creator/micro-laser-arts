@@ -21,7 +21,7 @@ export default function GalleryModal({ isOpen, onClose, images, categoryName }) 
           {/* Header */}
           <div className="flex items-center justify-between p-6 border-b border-[#1F1C18]/10 bg-white">
             <div>
-              <p className="text-[#C4A45D] text-[10px] uppercase font-bold tracking-[0.3em] mb-1">Gallery</p>
+              <p className="text-[#FFA71A] text-[10px] uppercase font-bold tracking-[0.3em] mb-1">Gallery</p>
               <h3 className="font-playfair text-2xl md:text-3xl text-[#1F1C18] font-bold">{categoryName}</h3>
             </div>
             <button
@@ -58,7 +58,7 @@ export default function GalleryModal({ isOpen, onClose, images, categoryName }) 
                       className="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-[#C4A45D]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    <div className="absolute inset-0 bg-[#FFA71A]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   </motion.div>
                 ))
               ) : (

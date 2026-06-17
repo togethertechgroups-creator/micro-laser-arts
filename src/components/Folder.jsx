@@ -19,7 +19,7 @@ const darkenColor = (hex, percent) => {
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).padStart(6, '0').toUpperCase();
 };
 
-const Folder = ({ color = '#C4A45D', size = 1, items = [], className = '' }) => {
+const Folder = ({ color = '#FFA71A', size = 1, items = [], className = '' }) => {
   const maxItems = 4; // Expanded to 4 items for Why Us!
   const papers = items.slice(0, maxItems);
   while (papers.length < maxItems) {

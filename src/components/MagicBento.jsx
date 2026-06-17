@@ -4,7 +4,7 @@ import './MagicBento.css';
 
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 300;
-const DEFAULT_GLOW_COLOR = '196, 164, 93'; // Champagne Gold
+const DEFAULT_GLOW_COLOR = '255, 167, 26'; // Champagne Gold
 const MOBILE_BREAKPOINT = 768;
 
 const createParticleElement = (x, y, color = DEFAULT_GLOW_COLOR) => {
@@ -468,7 +468,9 @@ const MagicBento = ({
           const cardProps = {
             className: baseClassName,
             style: {
-              backgroundColor: '#FAF9F6',
+              backgroundColor: 'rgba(31, 28, 24, 0.4)',
+              backdropFilter: 'blur(16px)',
+              borderColor: 'rgba(255, 167, 26, 0.1)',
               '--glow-color': glowColor
             }
           };
@@ -476,16 +478,16 @@ const MagicBento = ({
           const cardContent = (
             <>
               {card.image && (
-                <div className="w-full h-56 mb-6 overflow-hidden rounded-md relative z-10 bg-white border border-[#1F1C18]/5 flex items-center justify-center p-4">
-                   <img src={card.image} alt={card.title} className="max-w-full max-h-full object-contain transition-transform duration-1000 hover:scale-105" />
+                <div className="w-full h-56 mb-6 overflow-hidden rounded-xl relative z-10 bg-[#FAF9F6] flex items-center justify-center p-6 shadow-inner border border-white/10">
+                   <img src={card.image} alt={card.title} className="max-w-full max-h-full object-contain transition-transform duration-1000 hover:scale-110" />
                 </div>
               )}
               <div className="magic-bento-card__header relative z-10">
-                <div className="magic-bento-card__label text-[#C4A45D] text-[10px] uppercase font-bold tracking-widest">{card.label}</div>
+                <div className="magic-bento-card__label text-[#FFA71A] text-[10px] uppercase font-bold tracking-widest">{card.label}</div>
               </div>
               <div className="magic-bento-card__content relative z-10 mt-4">
-                <h2 className="magic-bento-card__title font-playfair font-bold text-2xl text-[#1F1C18]">{card.title}</h2>
-                <p className="magic-bento-card__description text-[#5C5852] font-light mt-2">{card.description}</p>
+                <h2 className="magic-bento-card__title font-playfair font-bold text-2xl text-[#FAF9F6] group-hover:text-[#FFA71A] transition-colors duration-500">{card.title}</h2>
+                <p className="magic-bento-card__description text-[#FAF9F6]/70 font-light mt-2">{card.description}</p>
               </div>
               
               {card.whatsappMsg && (
@@ -493,7 +495,7 @@ const MagicBento = ({
                    href={`https://wa.me/919381545585?text=${encodeURIComponent(card.whatsappMsg)}`}
                    target="_blank"
                    rel="noopener noreferrer"
-                   className="relative z-10 mt-6 text-[#C4A45D] font-bold text-[10px] tracking-widest uppercase hover:text-[#1F1C18] transition-colors flex items-center gap-2 group/btn cursor-pointer"
+                   className="relative z-10 mt-6 text-[#FFA71A] font-bold text-[10px] tracking-widest uppercase hover:text-[#FAF9F6] transition-colors flex items-center gap-2 group/btn cursor-pointer"
                  >
                    Send Enquiry
                    <span className="group-hover/btn:translate-x-1 transition-transform">→</span>
@@ -507,7 +509,7 @@ const MagicBento = ({
                      e.stopPropagation();
                      onGalleryClick(card.gallery, card.title);
                    }}
-                   className="relative z-10 mt-3 text-[#1F1C18] font-bold text-[10px] tracking-widest uppercase hover:text-[#C4A45D] transition-colors flex items-center gap-2 group/gallery cursor-pointer"
+                   className="relative z-10 mt-3 text-[#FAF9F6] font-bold text-[10px] tracking-widest uppercase hover:text-[#F2C326] transition-colors flex items-center gap-2 group/gallery cursor-pointer"
                  >
                    View Gallery
                    <span className="group-hover/gallery:translate-x-1 transition-transform">→</span>

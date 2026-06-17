@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { products } from '../data/products';
 import MagicBento from './MagicBento';
 import GalleryModal from './GalleryModal';
+import bgImage from '../assets/collectioncards.png';
 
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -14,80 +15,66 @@ export default function Products() {
     ? products 
     : products.filter(p => p.category === activeCategory);
 
-  const openGallery = (images, category) => {
-    setGalleryState({ isOpen: true, images, category });
-  };
-
-  const closeGallery = () => {
-    setGalleryState(prev => ({ ...prev, isOpen: false }));
-  };
-
   return (
-    <section id="products" className="py-32 px-6 md:px-12 lg:px-24 bg-[#F2EFE9] relative overflow-hidden">
+    <section id="products" className="relative min-h-screen py-24 overflow-hidden bg-[#0a0a0a]">
       
-      <div className="max-w-7xl mx-auto relative z-10">
+      {/* 1. BACKGROUND IMAGE */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100" 
+          style={{ backgroundImage: `url(${bgImage})` }} 
+        />
+        {/* Light overlay to ensure text remains readable */}
+        <div className="absolute inset-0 bg-[#0a0a0a]/30" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
         
-        {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col items-center"
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-6 h-px bg-[#1F1C18]/30"></span>
-            <p className="text-[#1F1C18] text-[10px] tracking-[0.3em] font-bold uppercase">Our Products</p>
-            <span className="w-6 h-px bg-[#1F1C18]/30"></span>
-          </div>
-          <h2 className="font-playfair text-5xl md:text-6xl lg:text-7xl text-[#1F1C18] font-bold text-center mb-16 tracking-tight">
+        {/* Header with Luxury Typography */}
+        <motion.div className="text-center mb-20 space-y-4">
+          <h2 className="font-serif text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 font-bold tracking-tighter">
             The Collection
           </h2>
+          <p className="text-[#D4AF37] tracking-[0.5em] uppercase text-xs">Excellence Curated</p>
         </motion.div>
 
-        {/* Filter Tabs */}
-        <div className="flex gap-4 flex-wrap justify-center mb-20 max-w-4xl mx-auto">
+        {/* Floating Filter Tabs */}
+        <div className="flex gap-4 flex-wrap justify-center mb-16">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={
+              className={`px-8 py-3 rounded-full border text-xs uppercase tracking-widest transition-all duration-500 ${
                 activeCategory === cat
-                  ? "px-6 py-2 border-b-2 border-[#1F1C18] text-[#1F1C18] font-bold text-xs tracking-widest uppercase transition-colors"
-                  : "px-6 py-2 border-b-2 border-transparent text-[#5C5852] font-semibold text-xs tracking-widest uppercase hover:text-[#C4A45D] transition-colors"
-              }
+                  ? "bg-[#D4AF37] text-black border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+                  : "bg-transparent text-white border-white/20 hover:border-[#D4AF37]/50"
+              }`}
             >
               {cat}
             </button>
           ))}
         </div>
 
-        {/* Magic Bento Products Grid */}
-        <div className="mt-8">
-           <MagicBento 
-             cards={filteredProducts.map(p => ({
-               ...p,
-               title: p.name,
-               label: p.category
-             }))}
-             onGalleryClick={openGallery}
-             enableTilt={true}
-             enableMagnetism={true}
-             enableStars={true}
-             clickEffect={true}
-           />
-        </div>
-
-        {filteredProducts.length === 0 && (
-          <div className="text-center py-24 text-[#5C5852] font-inter font-light">
-            No items available in this category.
-          </div>
-        )}
-
+        {/* Animated Bento Grid */}
+        <motion.div 
+          layout
+          className="grid gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            <MagicBento 
+              key={activeCategory} // Force re-render on category change
+              cards={filteredProducts.map(p => ({ ...p, title: p.name, label: p.category }))}
+              onGalleryClick={(images, cat) => setGalleryState({ isOpen: true, images, category: cat })}
+              enableTilt={true}
+              enableMagnetism={true}
+            />
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       <GalleryModal 
         isOpen={galleryState.isOpen}
-        onClose={closeGallery}
+        onClose={() => setGalleryState(prev => ({ ...prev, isOpen: false }))}
         images={galleryState.images}
         categoryName={galleryState.category}
       />

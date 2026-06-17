@@ -38,7 +38,7 @@ export default function Footer() {
                  <a 
                    key={item}
                    href={`#${id}`}
-                   className="block text-[#E8E4DB]/60 text-sm hover:text-[#C4A45D] transition-colors"
+                   className="block text-[#E8E4DB]/60 text-sm hover:text-[#F2C326] transition-colors"
                  >
                    {item}
                  </a>
@@ -72,7 +72,7 @@ export default function Footer() {
                   href="https://www.justdial.com/Chennai/Micro-Laser-Art-Near-Ratna-Photo-Mount-Road/044PXX44-XX44-120216164213-C1G2_BZDET"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block text-[#E8E4DB]/60 text-sm hover:text-[#C4A45D] transition-colors"
+                  className="block text-[#E8E4DB]/60 text-sm hover:text-[#F2C326] transition-colors"
                 >
                   See Reviews on JustDial
                 </a>

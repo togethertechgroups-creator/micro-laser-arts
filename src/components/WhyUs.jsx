@@ -1,97 +1,55 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import Tilt from 'react-parallax-tilt';
 import { Award, Package, Zap, PenTool } from 'lucide-react';
-import Folder from './Folder';
+import bgImage from '../assets/whatmmakeus.png';
 
 const WHY_CARDS = [
-  {
-    icon: <Award strokeWidth={1.5} />,
-    title: "14+ Years Experience",
-    desc: "Making high-quality awards since 2010. Quality you trust."
-  },
-  {
-    icon: <Package strokeWidth={1.5} />,
-    title: "Trusted Brands",
-    desc: "The choice for top schools, universities, and companies."
-  },
-  {
-    icon: <Zap strokeWidth={1.5} />,
-    title: "Laser Precision",
-    desc: "Latest CO2 and Fiber lasers for perfect detailing."
-  },
-  {
-    icon: <PenTool strokeWidth={1.5} />,
-    title: "Custom Designs",
-    desc: "Need a unique shape? We make completely custom awards."
-  }
+  { icon: <Award />, title: "14+ Years Experience", desc: "Crafting legacy awards since 2010. Quality you can trust." },
+  { icon: <Package />, title: "Trusted Brands", desc: "The premier choice for top-tier universities and corporates." },
+  { icon: <Zap />, title: "Laser Precision", desc: "Cutting-edge Fiber & CO2 technology for intricate details." },
+  { icon: <PenTool />, title: "Custom Designs", desc: "If you can imagine it, we can forge it in glass or metal." }
 ];
 
 export default function WhyUs() {
   return (
-    <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#F2EFE9] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <p className="text-[#C4A45D] text-[10px] uppercase tracking-[0.3em] font-bold mb-4">Why Choose Us</p>
-          <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl text-[#1F1C18] font-bold">
-            What Makes Us Different
-          </h2>
-        </motion.div>
+    <section className="py-24 px-6 bg-[#0a0a0a] relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-100" 
+          style={{ backgroundImage: `url(${bgImage})` }} 
+        />
+        {/* Light overlay for readability */}
+        <div className="absolute inset-0 bg-[#0a0a0a]/50" />
+      </div>
 
-        {/* Mobile View: Clean Vertical List */}
-        <div className="mt-8 md:hidden flex flex-col gap-4">
-          {WHY_CARDS.map((card, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="bg-white p-6 rounded-2xl border border-[#E8E4DB] shadow-sm flex flex-col gap-4"
-            >
-              <div className="w-10 h-10 rounded-full border border-[#E8E4DB] flex justify-center items-center text-[#1F1C18] bg-[#FAF9F6]">
-                <div className="[&>svg]:w-5 [&>svg]:h-5">
-                  {card.icon}
-                </div>
-              </div>
-              <div>
-                <h3 className="font-playfair text-xl text-[#1F1C18] font-bold mb-2 leading-tight tracking-tight">{card.title}</h3>
-                <div className="h-px w-8 bg-[#C4A45D] mb-3 opacity-40"></div>
-                <p className="text-[#5C5852] text-sm leading-relaxed font-light">
-                  {card.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="text-center mb-20">
+          <h2 className="text-5xl md:text-7xl font-playfair text-[#FAF9F6] font-bold mb-6">Why We're Different</h2>
+          <div className="w-24 h-1 bg-[#FFA71A] mx-auto rounded-full" />
         </div>
 
-        {/* Desktop View: Interactive Folder */}
-        <div className="hidden md:flex mt-12 h-[750px] w-full max-w-[1400px] mx-auto items-center justify-center rounded-[60px] shadow-[0_40px_100px_rgba(31,28,24,0.05)] border border-[#E8E4DB] bg-[#FAF9F6] relative overflow-hidden">
-           <Folder 
-             size={1} 
-             color="#C4A45D" 
-             className="cursor-pointer"
-             items={WHY_CARDS.map((card, idx) => (
-                <div key={idx} className="w-full h-full flex flex-col p-8 pt-12 justify-start bg-white">
-                  <div className="w-12 h-12 mb-8 rounded-full border border-[#E8E4DB] flex justify-center items-center text-[#1F1C18] bg-[#FAF9F6] [&>svg]:w-6 [&>svg]:h-6">
-                    {card.icon}
-                  </div>
-                  <h3 className="font-playfair text-2xl text-[#1F1C18] font-bold mb-4 leading-tight tracking-tight text-left">{card.title}</h3>
-                  <div className="h-px w-10 bg-[#C4A45D] mb-4 opacity-40"></div>
-                  <p className="text-[#5C5852] text-sm leading-relaxed font-light text-left pr-4">
-                    {card.desc}
-                  </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {WHY_CARDS.map((card, idx) => (
+            <Tilt key={idx} tiltMaxAngleX={15} tiltMaxAngleY={15} transitionSpeed={1000}>
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                className="group h-full bg-[#1F1C18]/60 backdrop-blur-xl border border-[#FAF9F6]/10 p-8 rounded-3xl hover:bg-[#1F1C18]/80 transition-all duration-500 hover:border-[#FFA71A]/30 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,167,26,0.05)]"
+              >
+                <div className="w-14 h-14 mb-6 rounded-2xl bg-[#FFA71A]/10 border border-[#FFA71A]/20 flex items-center justify-center text-[#FFA71A] group-hover:scale-110 group-hover:bg-[#FFA71A]/20 transition-all duration-500">
+                  {React.cloneElement(card.icon, { size: 28, strokeWidth: 1.5 })}
                 </div>
-             ))}
-           />
-           
-           <div className="absolute bottom-16 left-0 right-0 text-center pointer-events-none">
-             <p className="text-[#C4A45D] font-inter text-[10px] tracking-[0.5em] uppercase font-bold animate-pulse">Click the Folder to Explode</p>
-           </div>
+                <h3 className="text-xl font-bold text-[#FAF9F6] mb-3 group-hover:text-[#FFA71A] transition-colors duration-500">{card.title}</h3>
+                <p className="text-[#FAF9F6]/70 text-sm leading-relaxed">{card.desc}</p>
+                
+                {/* Decorative Line */}
+                <div className="mt-8 w-0 group-hover:w-full h-[1px] bg-gradient-to-r from-[#FFA71A]/50 to-[#F2C326]/50 transition-all duration-700" />
+              </motion.div>
+            </Tilt>
+          ))}
         </div>
       </div>
     </section>

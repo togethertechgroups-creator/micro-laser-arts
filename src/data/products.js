@@ -20,7 +20,7 @@ export const products = productData
   .map(product => {
     const thumbnail = getCategoryThumbnail(product.category);
     const imageSource = thumbnail || "https://images.unsplash.com/photo-1605814389658-9a84497e6822?auto=format&fit=crop&q=80&w=800";
-    
+
     return {
       ...product,
       description: product.desc,

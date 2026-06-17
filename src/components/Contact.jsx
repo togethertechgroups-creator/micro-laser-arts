@@ -24,8 +24,13 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 px-6 md:px-12 lg:px-24 bg-[#F2EFE9] border-t border-[#E8E4DB]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
+    <section id="contact" className="py-32 px-6 md:px-12 lg:px-24 bg-[#0a0a0a] relative overflow-hidden">
+      
+      {/* Decorative background shapes */}
+      <div className="absolute right-0 bottom-0 w-[600px] h-[600px] bg-[#FFA71A]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute left-[-10%] top-[20%] w-[400px] h-[400px] bg-[#F2C326]/5 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 relative z-10">
         
         {/* LEFT: Info */}
         <motion.div 
@@ -34,26 +39,30 @@ export default function Contact() {
           viewport={{ once: true }}
           className="flex flex-col justify-center"
         >
-          <div className="flex items-center gap-3 mb-6">
-            <span className="w-6 h-px bg-[#1F1C18]/30"></span>
-            <p className="text-[#1F1C18] text-[10px] tracking-[0.3em] font-bold uppercase">Get in Touch</p>
+          <div className="flex items-center gap-4 mb-6">
+            <span className="w-12 h-[1px] bg-[#FFA71A]"></span>
+            <p className="text-[#FFA71A] text-xs tracking-[0.4em] font-bold uppercase">Get in Touch</p>
           </div>
-          <h2 className="font-playfair text-5xl md:text-6xl text-[#1F1C18] font-bold mb-12 tracking-tight">
-            Contact <br/><span className="text-[#C4A45D] italic font-normal">Our Team.</span>
+          <h2 className="font-playfair text-5xl md:text-7xl text-[#FAF9F6] font-bold mb-12 tracking-tight leading-[1.1]">
+            Contact <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFA71A] to-[#F2C326] italic font-medium">Our Team.</span>
           </h2>
 
-          <div className="space-y-12 pr-12">
+          <div className="space-y-12 pr-12 relative">
+            <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10" />
+            
             {[
               { label: 'Shop Location', val: 'Ellis Road, Near Ratna Photo, Mount Road, Chennai – 600002' },
               { label: 'Contact Numbers', val: '+91 93815 45585 / +91 93808 68659' },
               { label: 'Business Hours', val: 'Monday to Saturday, 10:00 AM – 9:30 PM' },
               { label: 'Payment Methods', val: 'Visa, MasterCard, RuPay, Cheque, Cash, UPI' }
             ].map((info, i) => (
-              <div key={i} className="group cursor-default border-l-2 border-transparent hover:border-[#C4A45D] pl-4 transition-colors">
-                 <div className="text-[#1F1C18] font-bold text-[10px] tracking-[0.2em] uppercase mb-2">
+              <div key={i} className="group cursor-default relative pl-8 transition-colors">
+                 <div className="absolute left-[-2px] top-2 w-[5px] h-[5px] rounded-full bg-white/20 group-hover:bg-[#FFA71A] group-hover:scale-150 transition-all duration-300 shadow-[0_0_10px_rgba(255,167,26,0)] group-hover:shadow-[0_0_10px_rgba(255,167,26,0.8)]" />
+                 
+                 <div className="text-[#FFA71A] font-bold text-[10px] tracking-[0.2em] uppercase mb-2">
                    {info.label}
                  </div>
-                 <div className="text-[#5C5852] font-serif text-lg leading-relaxed">
+                 <div className="text-[#FAF9F6]/80 font-serif text-lg leading-relaxed group-hover:text-[#FAF9F6] transition-colors">
                    {info.val}
                  </div>
               </div>
@@ -66,21 +75,22 @@ export default function Contact() {
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="bg-[#FAF9F6] p-10 md:p-14 shadow-[0_30px_60px_rgba(31,28,24,0.05)] border border-[#E8E4DB]/50 rounded-sm relative"
+          className="bg-[#1F1C18]/60 backdrop-blur-2xl p-10 md:p-14 shadow-[0_40px_80px_rgba(0,0,0,0.6)] border border-white/10 rounded-3xl relative overflow-hidden group"
         >
-           <div className="absolute top-0 right-0 w-24 h-24 border-t border-r border-[#C4A45D]/30 m-4 rounded-tr-3xl pointer-events-none" />
-           <div className="absolute bottom-0 left-0 w-24 h-24 border-b border-l border-[#C4A45D]/30 m-4 rounded-bl-3xl pointer-events-none" />
+           {/* Corner accents */}
+           <div className="absolute top-0 right-0 w-32 h-32 border-t border-r border-[#FFA71A]/20 m-6 rounded-tr-[40px] pointer-events-none transition-colors duration-500 group-hover:border-[#FFA71A]/50" />
+           <div className="absolute bottom-0 left-0 w-32 h-32 border-b border-l border-[#FFA71A]/20 m-6 rounded-bl-[40px] pointer-events-none transition-colors duration-500 group-hover:border-[#FFA71A]/50" />
 
-           <div className="mb-10 relative z-10">
-             <h3 className="font-playfair text-3xl text-[#1F1C18] font-bold mb-2">Send a Message</h3>
-             <p className="text-[#5C5852] text-sm font-light">We will reply to you as soon as possible.</p>
+           <div className="mb-12 relative z-10">
+             <h3 className="font-playfair text-3xl md:text-4xl text-[#FAF9F6] font-bold mb-3">Send a Message</h3>
+             <p className="text-[#FAF9F6]/60 text-sm font-light">We will reply to you as soon as possible.</p>
            </div>
            
-           <div className="space-y-6 relative z-10">
+           <div className="space-y-8 relative z-10">
               <input 
                 type="text" 
                 placeholder="Your Full Name"
-                className="w-full bg-transparent border-b border-[#E8E4DB] text-[#1F1C18] px-0 py-4 text-sm placeholder-[#A19D94] focus:outline-none focus:border-[#1F1C18] transition-colors font-medium"
+                className="w-full bg-transparent border-b border-white/20 text-[#FAF9F6] px-0 py-4 text-sm placeholder-white/30 focus:outline-none focus:border-[#FFA71A] focus:bg-white/5 transition-all font-medium"
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
               />
@@ -88,7 +98,7 @@ export default function Contact() {
               <input 
                 type="tel" 
                 placeholder="Phone Number / WhatsApp"
-                className="w-full bg-transparent border-b border-[#E8E4DB] text-[#1F1C18] px-0 py-4 text-sm placeholder-[#A19D94] focus:outline-none focus:border-[#1F1C18] transition-colors font-medium"
+                className="w-full bg-transparent border-b border-white/20 text-[#FAF9F6] px-0 py-4 text-sm placeholder-white/30 focus:outline-none focus:border-[#FFA71A] focus:bg-white/5 transition-all font-medium"
                 value={formData.phone}
                 onChange={(e) => setFormData({...formData, phone: e.target.value})}
               />
@@ -97,12 +107,12 @@ export default function Contact() {
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({...formData, category: e.target.value})}
-                  className="w-full bg-transparent border-b border-[#E8E4DB] text-[#1F1C18] px-0 py-4 text-sm focus:outline-none focus:border-[#1F1C18] transition-colors font-medium appearance-none"
+                  className="w-full bg-transparent border-b border-white/20 text-[#FAF9F6] px-0 py-4 text-sm focus:outline-none focus:border-[#FFA71A] focus:bg-[#1F1C18] transition-all font-medium appearance-none"
                 >
-                  <option value="" disabled className="text-[#A19D94]">What are you looking for?</option>
-                  {categories.map(c => <option key={c} value={c}>{c}</option>)}
+                  <option value="" disabled className="text-white/30 bg-[#1F1C18]">What are you looking for?</option>
+                  {categories.map(c => <option key={c} value={c} className="bg-[#1F1C18] text-[#FAF9F6] py-2">{c}</option>)}
                 </select>
-                <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-[#1F1C18] text-xs">
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-[#FFA71A] text-xs">
                   ▼
                 </div>
               </div>
@@ -110,17 +120,17 @@ export default function Contact() {
               <textarea 
                 rows="4"
                 placeholder="Write your requirements here..."
-                className="w-full bg-transparent border-b border-[#E8E4DB] text-[#1F1C18] px-0 py-4 text-sm placeholder-[#A19D94] focus:outline-none focus:border-[#1F1C18] transition-colors font-medium resize-none mt-2"
+                className="w-full bg-transparent border-b border-white/20 text-[#FAF9F6] px-0 py-4 text-sm placeholder-white/30 focus:outline-none focus:border-[#FFA71A] focus:bg-white/5 transition-all font-medium resize-none mt-2"
                 value={formData.message}
                 onChange={(e) => setFormData({...formData, message: e.target.value})}
               ></textarea>
 
               <button 
                 onClick={handleSubmit}
-                className="group w-full bg-[#1F1C18] text-[#FAF9F6] py-5 mt-6 flex justify-center items-center gap-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#C4A45D] transition-colors duration-500 rounded-sm"
+                className="group/btn w-full bg-[#FFA71A] text-[#1F1C18] py-5 mt-8 flex justify-center items-center gap-4 text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#F2C326] hover:shadow-[0_0_20px_rgba(255,167,26,0.4)] transition-all duration-500 rounded-lg"
               >
                 Send Message
-                <span className="group-hover:translate-x-2 transition-transform duration-500">→</span>
+                <span className="group-hover/btn:translate-x-2 transition-transform duration-500">→</span>
               </button>
            </div>
         </motion.div>
