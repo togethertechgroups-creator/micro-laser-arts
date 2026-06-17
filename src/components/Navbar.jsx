@@ -24,16 +24,16 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-        isScrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent py-8'
+        isScrolled ? 'bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]' : 'bg-gradient-to-b from-[#0a0a0a]/90 via-[#0a0a0a]/30 to-transparent py-2'
       }`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex justify-between items-center">
           {/* LOGO */}
-          <a href="#home" className="flex items-center gap-3 group">
+          <a href="#home" className="flex items-center gap-3 group relative">
             <img 
               src={logoImg} 
               alt="Micro Laser Art Logo" 
-              className="h-20 md:h-28 lg:h-32 w-auto object-contain group-hover:scale-[1.02] transition-transform duration-300"
+              className="h-10 md:h-12 lg:h-14 w-auto object-contain scale-[1.6] md:scale-[2] origin-left group-hover:scale-[1.65] md:group-hover:scale-[2.05] transition-transform duration-300"
             />
           </a>
 
