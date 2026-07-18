@@ -29,3 +29,46 @@ export const products = productData
       whatsappMsg: `Hi Micro Laser Art, I am interested in the ${product.name} from your ${product.category} collection. Could you please share more details and pricing?`
     };
   });
+
+const categoryCodeMap = {
+  "Wooden Trophies": "WT",
+  "Brass Trophies": "BT",
+  "Metal Trophies": "MT",
+  "Acrylic Trophies": "AT",
+  "Sports Trophies": "ST",
+  "Medals": "MD",
+  "Momentos": "MM",
+  "Corporate Gifts": "CG",
+  "Gifts": "GF"
+};
+
+// Flatten galleryData into a list of individual products
+export const allProductsList = Object.entries(galleryData).flatMap(([category, images]) => {
+  const codePrefix = categoryCodeMap[category] || "LA";
+  const catProductData = productData.find(p => p.category === category) || {};
+  
+  return images.map((image, index) => {
+    const paddedIndex = String(index + 1).padStart(2, '0');
+    const productCode = `${codePrefix}-${paddedIndex}`;
+    
+    // Convert plural category to singular for friendly titles
+    let singularCategory = category;
+    if (category.endsWith("ies")) {
+      singularCategory = category.slice(0, -3) + "y";
+    } else if (category.endsWith("s") && category !== "Gifts") {
+      singularCategory = category.slice(0, -1);
+    } else if (category === "Gifts") {
+      singularCategory = "Gift";
+    }
+
+    return {
+      id: `${category}-${index}`,
+      code: productCode,
+      category: category,
+      name: `${singularCategory} ${productCode}`,
+      image: image,
+      description: catProductData.desc || `Exquisite custom designed ${singularCategory.toLowerCase()}.`,
+      whatsappMsg: `Hi Micro Laser Art, I am interested in the ${singularCategory} with code ${productCode} from your ${category} collection. Could you please share more details and pricing?`
+    };
+  });
+});
